@@ -4,7 +4,7 @@
   gmaxwell, 2026-12-12 UTC.
 - **Reviewed:** 2026-12-13.
 - **Scope:** His critique of the [cryptography-upgrade proposal](../proposals/cryptography-upgrade.md),
-  not a summary of Hashcover.
+  not a summary of [Hashcover](../proposals/hashcover.md).
 
 ## Central argument
 

@@ -11,6 +11,8 @@ cryptographic breaks. These notes summarize discussions, not endorse proposals.
   SHRINCS, P-521, hybrid signatures, and a proposed ECC tripwire.
 - [SHRINCS](proposals/shrincs.md) — Stateful and stateless hash-based signing,
   recovery safety, and signature sizes.
+- [Hashcover](proposals/hashcover.md) — P2MR and optional SHRINCS verification,
+  retaining secp256k1 without P-521 or mandatory Tripwire.
 - [Practical Quantum Safe Bitcoin (PQSB)](proposals/pqsb.md) — Experimental
   no-soft-fork locks, relay constraints, and one-time-use risks.
 - [Tripwire](proposals/tripwire.md) — Overview and participants' positions.

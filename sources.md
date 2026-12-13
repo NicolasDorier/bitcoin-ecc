@@ -1,6 +1,6 @@
 # Sources
 
-Discussion sources reviewed on 2026-12-13. Dates are UTC.
+Review dates are recorded in the linked notes. Dates are UTC.
 
 ## Discussions
 
@@ -18,6 +18,10 @@ Discussion sources reviewed on 2026-12-13. Dates are UTC.
 - [Expected ECC disabling in new output types](https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/1) —
   sipa, December 10. [Notes](notes/ecc-disabling-expectation.md) on his rationale
   and selected objections.
+- [Hashcover](https://hashcover.org/) and [opening post](https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1) —
+  Website dated December 10; jamesob's post December 11.
+  [Proposal summary](proposals/hashcover.md), reviewed December 14:
+  P2MR and optional SHRINCS verification, without P-521 or mandatory Tripwire.
 - [gmaxwell's Hashcover reply](https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12) —
   December 12. [Notes](notes/gmaxwell-p521-migration.md) on P-521, blockspace,
   and user choice.

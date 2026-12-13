@@ -54,6 +54,10 @@ cryptographic operations.
 
 ## Output constructions and mechanisms
 
+**[Hashcover](proposals/hashcover.md)**:
+A proposed Bitcoin upgrade combining P2MR outputs with optional SHRINCS signature
+verification, retaining secp256k1 without adding P-521 or mandatory Tripwire.
+
 **[Practical Quantum Safe Bitcoin (PQSB)](proposals/pqsb.md)**:
 A family of experimental hash-based one-time locking constructions designed
 to authorize transactions under existing Bitcoin consensus rules.
