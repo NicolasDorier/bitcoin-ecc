@@ -32,7 +32,7 @@ The [example spend][example] uses an earlier 91.42-bit layout, one input, one
 P2WPKH output, and no `OP_RETURN` output. Its weight is 4,690 WU, rounded up to
 1,173 vB. Outputs receive no witness discount, even when creating SegWit locks.
 These whole-spend and output sizes are not directly comparable to SHRINCS's
-signature-only figures; see [size units](../README.md#size-units).
+signature-only figures.
 
 A valid transaction need not qualify for ordinary relay. The authors report
 mainnet spends of both constructions, including ordinary relay for SegWit variants.

@@ -26,10 +26,3 @@ cryptographic breaks. These notes summarize discussions, not endorse proposals.
 Proposals are not deployed rules. P-521 offers a larger classical security margin,
 not post-quantum protection. Notes identify the sources reviewed; linked
 discussions may change, and cited breakthrough claims remain unverified here.
-
-## Size units
-
-Sizes show both raw bytes and virtual bytes (vB). Non-witness data contributes
-1 vB per byte; witness data contributes 0.25 vB per byte. Whole-transaction vB
-is rounded up after adding all contributions. Signature-only sizes exclude
-transaction overhead; see [BIP141](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki#transaction-size-calculations).

@@ -23,8 +23,7 @@ Either mode suffices; this is not a hybrid signature requirement.
 
 Sizes are from the reviewed draft and exclude the public key (48 bytes; 12 vB
 in witness), serialization overhead, and other transaction data. These are
-signature-only contributions, not rounded whole-transaction sizes; see
-[size units](../README.md#size-units).
+signature-only contributions, not rounded whole-transaction sizes.
 
 ## Stateful hash-based signing
 
