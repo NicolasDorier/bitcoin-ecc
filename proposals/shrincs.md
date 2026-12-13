@@ -16,12 +16,15 @@ Either mode suffices; this is not a hybrid signature requirement.
 
 | Property | Stateful mode | Stateless mode |
 | --- | --- | --- |
-| Signature size | 548–4,619 bytes | 5,777 bytes |
+| Signature size (raw bytes) | 548–4,619 | 5,777 |
+| Signature witness contribution (vB) | 137–1,154.75 | 1,444.25 |
 | Persistent signing history | Required to prevent one-time-key reuse | Not required |
 | Main trade-off | Smaller signatures; difficult state management | Larger signatures; simpler recovery |
 
-Sizes are from the reviewed draft and exclude the 48-byte public key and other
-transaction data.
+Sizes are from the reviewed draft and exclude the public key (48 bytes; 12 vB
+in witness), serialization overhead, and other transaction data. These are
+signature-only contributions, not rounded whole-transaction sizes; see
+[size units](../README.md#size-units).
 
 ## Stateful hash-based signing
 

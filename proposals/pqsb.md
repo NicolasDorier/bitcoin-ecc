@@ -2,7 +2,8 @@
 
 - **Source:** [Delving Bitcoin discussion][thread], posted by Benedikt Bünz,
   December 5, 2026; authors: gets, Ben Fisch, and Benedikt Bünz / Espresso Systems.
-- **Reviewed:** 2026-12-13; opening post, replies, and current repository README.
+- **Reviewed:** 2026-12-13; opening post, replies, repository README, and
+  explorer size metadata for the example below.
 - **Status:** Experimental; uses existing consensus rules. Reported mainnet
   demonstrations and security proofs were not independently verified here.
 
@@ -20,12 +21,18 @@ make ordinary ECDSA signatures quantum-safe.
 
 ## Two constructions
 
-Figures below are from the forum post; repository configurations have since changed.
+Figures below describe specific examples, not all current repository configurations.
 
-| Construction | Relay policy | Main trade-off |
+| Construction | Relay policy | Size (raw bytes; vB) |
 | --- | --- | --- |
-| PQSB-legacy | Nonstandard; needs a cooperating miner | Roughly 10 KB funding output; higher reported forgery resistance |
-| PQSB-segwit | Designed for standard SegWit v0 P2WSH relay | Small funding output; roughly 1.1–1.2 kvB spends; lower reported forgery resistance |
+| PQSB-legacy | Nonstandard; needs a cooperating miner | Funding output, 124-bit layout: **9,998 bytes; 9,998 vB** |
+| PQSB-segwit | Designed for standard SegWit v0 P2WSH relay | Funding output: **43 bytes; 43 vB**. Example whole spend: **4,444 bytes; 1,173 vB** |
+
+The [example spend][example] uses an earlier 91.42-bit layout, one input, one
+P2WPKH output, and no `OP_RETURN` output. Its weight is 4,690 WU, rounded up to
+1,173 vB. Outputs receive no witness discount, even when creating SegWit locks.
+These whole-spend and output sizes are not directly comparable to SHRINCS's
+signature-only figures; see [size units](../README.md#size-units).
 
 A valid transaction need not qualify for ordinary relay. The authors report
 mainnet spends of both constructions, including ordinary relay for SegWit variants.
@@ -60,3 +67,4 @@ See the [current repository][repo] for the paper, code, and formalizations.
 [thread]: https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228
 [repo]: https://github.com/EspressoSystems/PQSB
 [benchmarks]: https://github.com/EspressoSystems/PQSB/blob/main/pqai-btc-everything/BENCHMARKS.md
+[example]: https://mempool.space/tx/d3bbe6673309c8ab83bd88efaa1fb1752227e9c2c39e7dfbff68839a0a295840
