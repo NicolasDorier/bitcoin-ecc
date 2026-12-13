@@ -13,6 +13,8 @@ cryptographic breaks. These notes summarize discussions, not endorse proposals.
   recovery safety, and signature sizes.
 - [Hashcover](proposals/hashcover.md) — P2MR and optional SHRINCS verification,
   retaining secp256k1 without P-521 or mandatory Tripwire.
+- [Curve-selection discussions](proposals/curve-selection.md) — P-521, P-384,
+  Decaf448, larger k1-style curves, and the case for deferring a replacement.
 - [Practical Quantum Safe Bitcoin (PQSB)](proposals/pqsb.md) — Experimental
   no-soft-fork locks, relay constraints, and one-time-use risks.
 - [Tripwire](proposals/tripwire.md) — Overview and participants' positions.

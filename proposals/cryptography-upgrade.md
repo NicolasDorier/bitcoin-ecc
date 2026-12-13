@@ -36,8 +36,9 @@ leaves are disabled. The proposal relies on wallets to include that backup.
 - **Separate leaf categories:** Let ECC-only paths be disabled while PQC paths remain usable.
 - **P2MR:** Avoids Taproot's exposed ECC output key.
 
-See the [opening post](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1)
-for curve selection, SegWit constraints, and alternatives.
+See the [curve-selection overview](curve-selection.md) for competing choices,
+and the [opening post](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1)
+for SegWit constraints and further rationale.
 
 ## Tripwire and scope
 

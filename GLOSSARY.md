@@ -22,14 +22,22 @@ signature schemes; the ECC schemes discussed here are not post-quantum secure.
 The problem of recovering a secret scalar from its public elliptic-curve point;
 the security of the ECC schemes discussed here relies on its difficulty.
 
-**secp256k1**:
+**[secp256k1](proposals/curve-selection.md#candidates-and-positions)**:
 The elliptic curve used by Bitcoin's existing ECDSA and BIP340 Schnorr signatures;
 `k1` and `256k1` are shorthand in the discussion.
 
-**[P-521](proposals/cryptography-upgrade.md#why-these-components)**:
+**[P-521](proposals/curve-selection.md#candidates-and-positions)**:
 The standardized elliptic curve also called `secp521r1` or `521r` in these
 discussions; it offers a larger classical security margin than secp256k1,
 not post-quantum protection.
+
+**[P-384](proposals/curve-selection.md#candidates-and-positions)**:
+The standardized elliptic curve also called `secp384r1`, considered as a
+smaller alternative to P-521; it is not post-quantum secure.
+
+**[Decaf448](proposals/curve-selection.md#candidates-and-positions)**:
+A prime-order group abstraction implementable using edwards448, specified in
+RFC 9496 and proposed for Schnorr-style Bitcoin signatures; it is not post-quantum secure.
 
 **[SHRINCS](proposals/shrincs.md)**:
 A proposed SHA-256-based signature construction offering stateless and smaller
