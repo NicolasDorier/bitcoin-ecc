@@ -29,8 +29,8 @@ Figures below describe specific examples, not all current repository configurati
 | PQSB-segwit | Designed for standard SegWit v0 P2WSH relay | Funding output: **43 bytes; 43 vB**. Example whole spend: **4,444 bytes; 1,173 vB** |
 
 The [example spend][example] uses an earlier 91.42-bit layout, one input, one
-P2WPKH output, and no `OP_RETURN` output. Its weight is 4,690 WU, rounded up to
-1,173 vB. Outputs receive no witness discount, even when creating SegWit locks.
+P2WPKH output, and no `OP_RETURN` output. Outputs receive no witness discount,
+even when creating SegWit locks.
 These whole-spend and output sizes are not directly comparable to SHRINCS's
 signature-only figures.
 
