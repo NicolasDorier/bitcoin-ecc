@@ -11,6 +11,8 @@ cryptographic breaks. These notes summarize discussions, not endorse proposals.
   SHRINCS, P-521, hybrid signatures, and a proposed ECC tripwire.
 - [SHRINCS](proposals/shrincs.md) — Stateful and stateless hash-based signing,
   recovery safety, and signature sizes.
+- [STARK aggregation](proposals/stark-aggregation.md) — Sharing one proof across
+  post-quantum payments, the 76-byte estimate, and CoinJoin incentives.
 - [Hashcover](proposals/hashcover.md) — P2MR and optional SHRINCS verification,
   retaining secp256k1 without P-521 or mandatory Tripwire.
 - [Curve-selection discussions](proposals/curve-selection.md) — P-521, P-384,

@@ -56,5 +56,8 @@ particular [Tripwire](tripwire.md) policy.
 stateless until suitable HSM or hardware-wallet support exists, increasing
 competition for migration blockspace.
 
+[STARK aggregation](stark-aggregation.md) could reduce the space these
+signatures occupy on chain by sharing one proof across many payments.
+
 [spec]: https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md
 [state]: https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md#on-managing-state

@@ -43,6 +43,10 @@ RFC 9496 and proposed for Schnorr-style Bitcoin signatures; it is not post-quant
 A proposed SHA-256-based signature construction offering stateless and smaller
 stateful signing modes.
 
+**[Scalable transparent argument of knowledge (STARK)](proposals/stark-aggregation.md)**:
+A proof system that lets a verifier check a computation without repeating it
+in full. Here the computation checks many signatures at once.
+
 **[Stateful hash-based signing](proposals/shrincs.md#stateful-hash-based-signing)**:
 Hash-based signing whose security requires reliable tracking of limited-use
 signing material, including across backups and multiple devices.
@@ -61,6 +65,10 @@ A hardware device designed to protect cryptographic keys and perform
 cryptographic operations.
 
 ## Output constructions and mechanisms
+
+**[Non-interactive transaction compression (NTC)](proposals/stark-aggregation.md)**:
+Ethan Heilman's proposed method for compressing independently signed payments
+and proving their validity together without another round of signing.
 
 **[Hashcover](proposals/hashcover.md)**:
 A proposed Bitcoin upgrade combining P2MR outputs with optional SHRINCS signature

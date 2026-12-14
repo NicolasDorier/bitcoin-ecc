@@ -4,6 +4,13 @@ Review dates are recorded in the linked notes. Dates are UTC.
 
 ## Discussions
 
+- [Some Thoughts on Post Quantum Signatures and Scaling Bitcoin](https://www.ethanheilman.com/x/32/index.html) —
+  Ethan Heilman, April 7, 2025. [STARK aggregation](proposals/stark-aggregation.md)
+  and transaction compression. His [December 5, 2026 follow-up](https://x.com/Ethan_Heilman/status/2129034599057576048)
+  discusses a possible signature discount and longer-term aggregation.
+- [nopara73 on aggregation and CoinJoin incentives](https://x.com/nopara73/status/2131180679555895507) —
+  December 11, 2026. A [follow-up](https://x.com/nopara73/status/2131316255164698796)
+  links the argument to Heilman's STARK proposal.
 - [Practical Quantum Safe Bitcoin](https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228) —
   Benedikt Bünz, December 5, with follow-up replies.
   [Summary](proposals/pqsb.md) of no-soft-fork constructions and limitations;
@@ -47,6 +54,9 @@ Review dates are recorded in the linked notes. Dates are UTC.
 
 ## Technical references
 
+- [Benchmarking SLH-DSA STARK Aggregation](https://groups.google.com/g/bitcoindev/c/0IdqdnlC4Og) —
+  remix7531, April 2026. Proof generation and verification times for batches of
+  SLH-DSA signatures, discussed in [STARK aggregation](proposals/stark-aggregation.md).
 - [RFC 9496: The ristretto255 and decaf448 Groups](https://www.rfc-editor.org/rfc/rfc9496.html) —
   Introduction and Decaf448 group definition reviewed December 14;
   background for the [curve-selection overview](proposals/curve-selection.md).
