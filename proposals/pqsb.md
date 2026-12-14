@@ -9,60 +9,48 @@
 
 ## Overview
 
-PQSB aims to authorize transactions with hash-based one-time locks **without a
-soft fork**. Compatibility with existing Script comes at the cost of expensive
-off-chain search and strict limits on lock reuse.
+PQSB proposes hash-based one-time locks that work **without a soft fork**.
+The cost is an expensive off-chain search for each spend.
 
 The signer uses secret hash preimages to solve a transaction-specific puzzle.
-Existing signature-checking operations bind the solution to the transaction;
-the authors call this **introspection signatures**. They argue that verification
-can use ECDSA operations without relying on ECDLP remaining hard. This does not
-make ordinary ECDSA signatures quantum-safe.
+The authors call their method of binding the solution to the transaction
+**introspection signatures**. They argue that it can use Bitcoin's ECDSA
+checks without relying on ECDLP remaining hard. Ordinary ECDSA signatures
+remain vulnerable to quantum attacks.
 
 ## Two constructions
 
-Figures below describe specific examples, not all current repository configurations.
-
-| Construction | Relay policy | Size (raw bytes; vB) |
+| Construction | Relay policy | Example size (raw bytes; vB) |
 | --- | --- | --- |
 | PQSB-legacy | Nonstandard; needs a cooperating miner | Funding output, 124-bit layout: **9,998 bytes; 9,998 vB** |
 | PQSB-segwit | Designed for standard SegWit v0 P2WSH relay | Funding output: **43 bytes; 43 vB**. Example whole spend: **4,444 bytes; 1,173 vB** |
 
-The [example spend][example] uses an earlier 91.42-bit layout, one input, one
-P2WPKH output, and no `OP_RETURN` output. Outputs receive no witness discount,
-even when creating SegWit locks.
-These whole-spend and output sizes are not directly comparable to SHRINCS's
-signature-only figures.
+The [example spend][example] uses an earlier 91.42-bit layout, one input and
+one P2WPKH output. Only witness data gets a discount. These output and
+transaction sizes cannot be compared directly with SHRINCS signature sizes.
 
-A valid transaction need not qualify for ordinary relay. The authors report
-mainnet spends of both constructions, including ordinary relay for SegWit variants.
-For signing costs, consult the [benchmarks][benchmarks]: search-time projections
-are not measured end-to-end signing times.
+The authors report mainnet spends of both variants and ordinary relay for
+SegWit. Their [benchmarks][benchmarks] project search times rather than
+measuring the full signing process.
 
 ## Security and operational limits
 
-- **Experimental code:** The repository warns that it is unaudited and stores
-  secrets in plaintext. It is not ready to secure large sums.
-- **No lock reuse:** Signing two distinct transactions under one lock reveals
-  more secrets and invalidates the stated forgery bound, even if neither confirms.
-  Seed recovery does not make reuse safe; neither does receiving another payment
-  at an already-spent lock.
-- **Security changes on disclosure:** The post estimates roughly 150-bit classical
-  security before disclosure, versus forgery targets around 124 bits for a legacy
-  configuration and 80–96 bits for SegWit configurations after broadcast.
-- **Quantum costs are uncertain:** Those classical figures are not quantum
-  guarantees. Grover-style search remains relevant, and confirmation provides
-  no fixed ten-minute safety window.
-- **Limited proof scope:** The Lean formalizations cover mathematical bounds,
-  not end-to-end correctness of the Bitcoin scripts.
+- **Never reuse a lock.** Signing two different transactions reveals more
+  secrets and invalidates the forgery bound, even if neither confirms.
+  Restoring a seed or receiving another payment does not reset the lock.
+- **Broadcast exposes secrets.** The authors estimate about 150 bits of
+  classical security before disclosure. After broadcast, they target about
+  124 bits for the legacy example and 80–96 bits for SegWit variants.
+- **Quantum costs remain uncertain.** Grover-style search could reduce those
+  costs, and confirmation offers no fixed ten-minute safety window.
+- **Implementation limits.** The [repository][repo] warns that the code is
+  unaudited and stores secrets in plaintext. The Lean proofs cover mathematical
+  bounds, not the Bitcoin scripts themselves.
 
 ## Relation to SHRINCS
 
-PQSB is presented as a stopgap using existing rules. [SHRINCS](shrincs.md) instead
-needs a consensus upgrade to enable dedicated post-quantum signature verification.
-PQSB is distinct from the earlier Fireblocks **PQB** construction.
-
-See the [current repository][repo] for the paper, code, and formalizations.
+Unlike PQSB, [SHRINCS](shrincs.md) needs a consensus upgrade for signature
+verification. PQSB is distinct from Fireblocks' earlier **PQB** construction.
 
 [thread]: https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228
 [repo]: https://github.com/EspressoSystems/PQSB

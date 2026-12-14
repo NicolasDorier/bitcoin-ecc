@@ -2,20 +2,15 @@
 
 - **Source:** [real-or-random's opening post][post], December 12, 2026 UTC.
 - **Reviewed:** 2026-12-13; opening post and selected replies from page 1.
-- **Scope:** An argument for urgent migration, not proof of a secp256k1 break.
-  The reported discoveries and cited external claims remain unverified here.
+- **Status:** The reported breakthrough remains unverified. The post does
+  not claim anyone has demonstrated practical secp256k1 key recovery.
 
-## Main argument
+## Why start before there's proof?
 
-real-or-random argues that a severe **classical** ECC attack is plausible enough
-to justify preparing a migration now. Waiting for certainty risks learning about
-the attack through theft, after an orderly migration is no longer possible.
-The post does not claim that practical secp256k1 key recovery has been demonstrated.
+real-or-random argues that theft could be the first clear evidence of an
+ECC attack that needs no quantum computer. By then it may be too late to
+review and activate an upgrade, update wallets, and move coins safely.
 
-His reasons for rejecting reassuring assumptions:
-
-- **The attack may not need a quantum computer.** Reported classical
-  cryptanalysis would make CRQC timelines irrelevant to this particular threat.
 - **“85-bit security” is speculation.** A proposed cube-root attack is one
   hypothesis, not a disclosed algorithm. Operation counts also omit hardware,
   memory, and implementation costs.
@@ -25,14 +20,9 @@ His reasons for rejecting reassuring assumptions:
 - **Hidden public keys are not a complete defense.** Address reuse and sharing
   can expose them; spending reveals them before confirmation, potentially
   allowing theft if key recovery is fast enough.
-- **Omission is not reassurance.** He considers secp256k1 likely affected because
-  it belongs to the suspected class of curves, while acknowledging this is unknown.
-  He also cautions that allowing larger curves during a transition is not a
-  long-term security guarantee.
-
-His conclusion is about asymmetric risks: accelerated migration has real costs,
-but widespread theft could harm all users. Bitcoin's review, activation, wallet
-adoption, and coin migration take time even after a proposal exists.
+- **The attack's scope is unknown.** He suspects secp256k1 falls within the
+  affected class of curves. Larger curves might buy time without providing
+  lasting protection.
 
 ## Urgency does not settle the design
 
@@ -40,9 +30,8 @@ adoption, and coin migration take time even after a proposal exists.
   SHRINCS-only upgrade to minimize collateral changes.
 - [AdamISZ][adamisz] warns that action also has costs and that AI labs may
   benefit from the announcements; uncertainty cuts both ways.
-- [sjors][sjors] considers a simpler P2MR/ECC upgrade, possibly adding SHRINCS
-  later. He distinguishes writing specifications and software quickly from
-  deciding to deploy before more evidence is available.
+- [sjors][sjors] suggests preparing a P2MR/ECC upgrade now, possibly adding
+  SHRINCS later. Deployment could wait for more evidence.
 
 Related: [cryptography-upgrade design](../proposals/cryptography-upgrade.md),
 [Tripwire](../proposals/tripwire.md), and

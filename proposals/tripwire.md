@@ -5,30 +5,25 @@
 
 ## Overview
 
-Tripwire would disable specified ECC spending paths after an on-chain proof of
-key recovery for a designated NUMS point. In the [cryptography-upgrade proposal](cryptography-upgrade.md),
-it applies to P-521 ECC leaves; SHRINCS-based PQC leaves remain usable.
+Tripwire uses a public key whose private key nobody is expected to know
+(a NUMS point). Proving recovery of that private key on-chain would disable
+specified ECC spending paths.
 
-Its authors want to establish an expectation of ECC disabling and encourage
-wallets to include PQC backups. It is **not an early-warning system**:
-an attacker need not publish a proof. A separate soft fork could disable ECC
-paths before Tripwire triggers.
+In the [cryptography-upgrade proposal](cryptography-upgrade.md), a P-521
+proof would disable ECC leaves in the new output type. SHRINCS-based leaves
+and existing output types would remain usable.
 
-The dispute is whether this rule must apply to everyone using the new output
-type. Moving into that type remains voluntary; existing output types are unaffected.
+Tripwire **is not an early-warning system**: an attacker can keep a break
+secret. A separate soft fork could disable ECC paths before Tripwire triggers.
 See the [mailing-list proposal](https://groups.google.com/g/bitcoindev/c/aWYtPLVPZ3U/m/htpzI5r3AgAJ)
-for technical variants.
+for variants.
 
-## Views
+## Should Tripwire be mandatory for the new output type?
 
-| Person | Position | Main points |
-| --- | --- | --- |
-| [sipa / Pieter Wuille](https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/1) | Supports mandatory inclusion | Opt-in lets wallets skip PQC backups and preserves system-wide reliance on ECC. Preparing backups now could avoid another mass migration. |
-| [gmaxwell](https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12) | Rejects mandatory inclusion; sketches opt-in | Sees needless technical and political complexity. Wants users to retain cheap ECC spending when migration fees would consume small outputs. |
-
-sipa also [argues](https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/20)
-that demonstrated key recovery would destroy confidence even if attacking small
-outputs remained uneconomical.
-
-For more context, see [sipa's rationale](../notes/ecc-disabling-expectation.md)
-and [gmaxwell's critique](../notes/gmaxwell-p521-migration.md).
+- **Mandatory:** [sipa (Pieter Wuille)](../notes/ecc-disabling-expectation.md)
+  wants wallets to prepare backups now to avoid a second mass migration.
+  He [argues](https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/20)
+  that a public break could destroy confidence even if small outputs remain
+  uneconomical to steal.
+- **Opt-in:** [gmaxwell](../notes/gmaxwell-p521-migration.md) wants users to
+  retain cheap ECC spending when migration fees could consume a small output.

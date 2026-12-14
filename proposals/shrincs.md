@@ -3,48 +3,40 @@
 - **Source:** [SHRINCS draft specification][spec].
 - **Reviewed:** 2026-12-13 at commit `f6ec72bce4835a4b881a759c464c34c1aeb6d7a8`;
   overview, rationale, and state-management requirements.
-- **Status:** Draft signature scheme; security proof is work in progress.
-  Not deployed in Bitcoin.
+- **Status:** Draft scheme. The security proof is still in progress.
 
 ## Overview
 
-SHRINCS (“Shrunken SPHINCS”) is a proposed SHA-256-based post-quantum signature
-scheme. It aims to reduce signature sizes without relying on ECDLP.
-
-One public key accepts compact **stateful** or larger **stateless** signatures.
-Either mode suffices; this is not a hybrid signature requirement.
+SHRINCS (“Shrunken SPHINCS”) uses SHA-256 for post-quantum signatures.
+The same public key accepts either a smaller **stateful** signature or a
+larger **stateless** one. This lets a signer switch modes if it loses its
+signing history.
 
 | Property | Stateful mode | Stateless mode |
 | --- | --- | --- |
 | Signature size (raw bytes) | 548–4,619 | 5,777 |
 | Signature witness contribution (vB) | 137–1,154.75 | 1,444.25 |
 | Persistent signing history | Required to prevent one-time-key reuse | Not required |
-| Main trade-off | Smaller signatures; difficult state management | Larger signatures; simpler recovery |
 
-Sizes are from the reviewed draft and exclude the public key (48 bytes; 12 vB
-in witness), serialization overhead, and other transaction data. These are
-signature-only contributions, not rounded whole-transaction sizes.
+These figures cover only the signature. They exclude serialization overhead
+and the public key (48 raw bytes; 12 vB in the witness).
 
 ## Stateful hash-based signing
 
-The signer must track which one-time keys it has consumed. Reusing one for a
-different message can enable forgery, so old backups, cloned signers, and
-concurrent signing are security risks.
+Reusing a one-time key for a different message can enable forgery. Signers
+must [save state before releasing a signature][state] and never restore old
+counters. Cloned devices and concurrent signing can also cause reuse.
 
-A seed backup does not recover trustworthy signing history. Neither does scanning
-the blockchain: issued signatures may never have confirmed. The draft requires
-persisting state before returning a signature and prohibits restoring old
-counters. See the [state-management requirements][state] for the full rules.
+A seed backup cannot recover signing history. Neither can a blockchain scan:
+some signed transactions may never have confirmed.
 
 ## Stateless hash-based signing
 
-This mode needs no persistent signing counter. It uses SLH-DSA algorithms with
-a **non-standard parameter set** and a budget of 2^40 signatures per public key.
-SHRINCS itself is not a NIST-standardized scheme.
+Stateless signing uses SLH-DSA algorithms with **non-standard parameters**
+and a budget of 2^40 signatures per public key. SHRINCS is not a NIST standard.
 
-If state is lost, uncertain, or exhausted, the signer can still use this mode
-under the same public key. It must refuse stateful signing without correct
-state. The fallback does not undo damage from prior one-time-key reuse.
+If state is lost, uncertain, or exhausted, the signer must stop stateful
+signing. The stateless fallback cannot undo earlier one-time-key reuse.
 
 ## Role in Bitcoin migration
 

@@ -1,78 +1,64 @@
-# Bitcoin cryptography migration
-
-Established terminology and clearly defined constructions used across these
-discussions. Proposed constructions are labeled as such; disputed policy
-arguments and proposal-specific classifications belong in the source notes.
+# Bitcoin cryptography glossary
 
 ## Threats and cryptography
 
 **Post-quantum cryptography (PQC)**:
-Cryptography intended to resist attacks by both classical and quantum computers;
-the label is not a guarantee against future cryptanalysis.
+Cryptography designed to resist attacks by both classical and quantum computers.
 
 **Cryptographically relevant quantum computer (CRQC)**:
-A quantum computer capable of executing attacks that threaten the cryptography
-under discussion at practically relevant scale.
+A quantum computer powerful enough to break the scheme in question in practice.
 
 **Elliptic-curve cryptography (ECC)**:
-Cryptography based on elliptic-curve groups, including Bitcoin's existing
-signature schemes; the ECC schemes discussed here are not post-quantum secure.
+Cryptography based on elliptic-curve groups. None of the ECC signature schemes
+discussed here offers post-quantum protection.
 
 **Elliptic-curve discrete logarithm problem (ECDLP)**:
-The problem of recovering a secret scalar from its public elliptic-curve point;
-the security of the ECC schemes discussed here relies on its difficulty.
+The problem of recovering a secret scalar from its public elliptic-curve point.
+Bitcoin's ECC signatures rely on this being hard.
 
 **[secp256k1](proposals/curve-selection.md#candidates-and-positions)**:
 The elliptic curve used by Bitcoin's existing ECDSA and BIP340 Schnorr signatures;
 `k1` and `256k1` are shorthand in the discussion.
 
 **[P-521](proposals/curve-selection.md#candidates-and-positions)**:
-The standardized elliptic curve also called `secp521r1` or `521r` in these
-discussions; it offers a larger classical security margin than secp256k1,
-not post-quantum protection.
+A standardized curve (`secp521r1`, also called `521r`) with a larger classical
+security margin than secp256k1.
 
 **[P-384](proposals/curve-selection.md#candidates-and-positions)**:
-The standardized elliptic curve also called `secp384r1`, considered as a
-smaller alternative to P-521; it is not post-quantum secure.
+A standardized curve (`secp384r1`) considered as a smaller alternative to P-521.
 
 **[Decaf448](proposals/curve-selection.md#candidates-and-positions)**:
-A prime-order group abstraction implementable using edwards448, specified in
-RFC 9496 and proposed for Schnorr-style Bitcoin signatures; it is not post-quantum secure.
+A prime-order group defined in RFC 9496, implementable using edwards448 and
+proposed for Schnorr-style Bitcoin signatures.
 
 **[bk383 and bk511](proposals/curve-selection.md#bk383-and-bk511)**:
-Proposed k1-style elliptic curves over 383- and 511-bit prime fields,
-respectively; neither is post-quantum secure.
+Proposed k1-style curves over 383- and 511-bit prime fields, respectively.
 
 **[SHRINCS](proposals/shrincs.md)**:
-A proposed SHA-256-based signature construction offering stateless and smaller
-stateful signing modes.
+A proposed SHA-256-based scheme with stateless and smaller stateful signatures.
 
 **[Stateful hash-based signing](proposals/shrincs.md#stateful-hash-based-signing)**:
-Hash-based signing whose security requires reliable tracking of limited-use
-signing material, including across backups and multiple devices.
+Signing that requires tracking which limited-use keys have been used, even
+across devices and backups.
 
 **[Stateless hash-based signing](proposals/shrincs.md#stateless-hash-based-signing)**:
-Hash-based signing that does not require the signer to maintain an evolving
-record of previously consumed signing material.
+Signing that does not require a persistent record of past key use.
 
 **[Hybrid signature requirement](proposals/cryptography-upgrade.md#proposed-construction)**:
-A spending condition requiring authentication under multiple signature schemes
-together, intended to resist forgery while at least one remains secure; this is
-not the same as offering alternative spending branches.
+A spending condition requiring signatures from multiple schemes together.
+An attacker must defeat all of them to forge a spend through that branch.
 
 **Hardware security module (HSM)**:
-A hardware device designed to protect cryptographic keys and perform
-cryptographic operations.
+A device that protects cryptographic keys and performs operations with them.
 
 ## Output constructions and mechanisms
 
 **[Hashcover](proposals/hashcover.md)**:
-A proposed Bitcoin upgrade combining P2MR outputs with optional SHRINCS signature
-verification, retaining secp256k1 without adding P-521 or mandatory Tripwire.
+A proposed upgrade that adds P2MR and optional SHRINCS signatures while
+retaining secp256k1.
 
 **[Practical Quantum Safe Bitcoin (PQSB)](proposals/pqsb.md)**:
-A family of experimental hash-based one-time locking constructions designed
-to authorize transactions under existing Bitcoin consensus rules.
+Experimental hash-based one-time locks that use existing Bitcoin rules.
 
 **[Pay-to-Merkle-root (P2MR)](proposals/cryptography-upgrade.md#proposed-construction)**:
 An output construction committing directly to a Merkle root of scripts, without
@@ -83,9 +69,8 @@ A spending alternative committed to in a script tree but not yet revealed;
 its secrecy depends on scripts and keys not being disclosed elsewhere.
 
 **[Tripwire](proposals/tripwire.md)**:
-A proposed consensus trigger that disables specified ECC spending paths when
-the discrete logarithm of a designated point is revealed; it is not an
-early-warning system.
+A proposed rule that disables specified ECC spending paths after on-chain
+proof of key recovery for a designated point.
 
 **Nothing-up-my-sleeve (NUMS) point**:
 A publicly reproducible curve point constructed so that no participant is
