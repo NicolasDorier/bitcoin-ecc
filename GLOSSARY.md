@@ -39,6 +39,10 @@ smaller alternative to P-521; it is not post-quantum secure.
 A prime-order group abstraction implementable using edwards448, specified in
 RFC 9496 and proposed for Schnorr-style Bitcoin signatures; it is not post-quantum secure.
 
+**[bk383 and bk511](proposals/curve-selection.md#bk383-and-bk511-a-concrete-larger-curve-proposal)**:
+Proposed k1-style elliptic curves over 383- and 511-bit prime fields,
+respectively; neither is post-quantum secure.
+
 **[SHRINCS](proposals/shrincs.md)**:
 A proposed SHA-256-based signature construction offering stateless and smaller
 stateful signing modes.

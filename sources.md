@@ -41,6 +41,12 @@ Review dates are recorded in the linked notes. Dates are UTC.
 - [gmaxwell's Hashcover reply](https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12) —
   December 12. [Notes](notes/gmaxwell-p521-migration.md) on P-521, blockspace,
   and user choice.
+- [Hashcover and beyond: a three-tier path](https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567/1) —
+  reardencode, December 11, and zipadoodlez's December 12 reply.
+  [Curve-selection overview](proposals/curve-selection.md#bk383-and-bk511-a-concrete-larger-curve-proposal)
+  covers bk383/bk511, integration trade-offs, and sequencing concerns.
+  Both posts reviewed December 14; linked specifications and implementations
+  not audited.
 - [Why Bitcoin needs to move off secp256k1 quickly](https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/1) —
   real-or-random, December 12. [Notes](notes/secp256k1-migration-urgency.md) on
   migration under uncertainty and selected responses.
