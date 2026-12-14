@@ -37,6 +37,10 @@ Proposed k1-style curves over 383- and 511-bit prime fields, respectively.
 **[SHRINCS](proposals/shrincs.md)**:
 A proposed SHA-256-based scheme with stateless and smaller stateful signatures.
 
+**[Scalable transparent argument of knowledge (STARK)](proposals/stark-aggregation.md)**:
+A proof system that lets a verifier check a computation without repeating it
+in full or relying on a trusted setup.
+
 **[Stateful hash-based signing](proposals/shrincs.md#stateful-hash-based-signing)**:
 Signing that requires tracking which limited-use keys have been used, even
 across devices and backups.
@@ -52,6 +56,10 @@ An attacker must defeat all of them to forge a spend through that branch.
 A device that protects cryptographic keys and performs operations with them.
 
 ## Output constructions and mechanisms
+
+**[Non-interactive transaction compression (NTC)](proposals/stark-aggregation.md)**:
+A proposal to compress independently signed payments and prove their validity
+together without asking users to sign again.
 
 **[Hashcover](proposals/hashcover.md)**:
 A proposed upgrade that adds P2MR and optional SHRINCS signatures while

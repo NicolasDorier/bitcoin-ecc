@@ -14,6 +14,8 @@ behind them. Claims of a classical breakthrough remain unverified.
   whether to use SHRINCS.
 - [Practical Quantum Safe Bitcoin (PQSB)](proposals/pqsb.md) — Experimental
   one-time locks under existing Bitcoin rules.
+- [STARK aggregation](proposals/stark-aggregation.md) — Replace many post-quantum
+  signatures with one proof to save blockspace.
 
 ## Design choices
 

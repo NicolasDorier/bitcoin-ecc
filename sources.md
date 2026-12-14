@@ -1,9 +1,12 @@
 # Sources
 
-Dates are UTC, 2026. See the linked notes for review dates and scope.
+Dates are UTC, 2026 unless noted. See the linked notes for review dates and scope.
 
 ## Discussions
 
+- [Some Thoughts on Post Quantum Signatures and Scaling Bitcoin](https://www.ethanheilman.com/x/32/index.html) —
+  Ethan Heilman, April 7, 2025, with a [December 5, 2026 follow-up](https://x.com/Ethan_Heilman/status/2129034599057576048).
+  [STARK aggregation](proposals/stark-aggregation.md).
 - [Tripwire mailing-list discussion](https://groups.google.com/g/bitcoindev/c/aWYtPLVPZ3U/m/htpzI5r3AgAJ) —
   Pieter Wuille, June. [Tripwire overview](proposals/tripwire.md).
 - [Practical Quantum Safe Bitcoin](https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228) —
@@ -17,6 +20,8 @@ Dates are UTC, 2026. See the linked notes for review dates and scope.
   sipa, December 10. [Rationale and objections](notes/ecc-disabling-expectation.md).
 - [Hashcover](https://hashcover.org/) and [opening post](https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1) —
   Website dated December 10; jamesob's post December 11. [Summary](proposals/hashcover.md).
+- [nopara73 on CoinJoin incentives](https://x.com/nopara73/status/2131180679555895507)
+  and [STARK aggregation](https://x.com/nopara73/status/2131316255164698796), December 11.
 - [gmaxwell's Hashcover reply](https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12) —
   December 12. [P-521, blockspace, and user choice](notes/gmaxwell-p521-migration.md).
 - [Why Bitcoin needs to move off secp256k1 quickly](https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/1) —
@@ -40,6 +45,8 @@ The [curve comparison](proposals/curve-selection.md) also draws on:
 
 ## Technical references
 
+- [Benchmarking SLH-DSA STARK Aggregation](https://groups.google.com/g/bitcoindev/c/0IdqdnlC4Og) —
+  remix7531, April. [Proving and verification times](proposals/stark-aggregation.md#what-does-proving-cost).
 - [RFC 9496: The ristretto255 and decaf448 Groups](https://www.rfc-editor.org/rfc/rfc9496.html) —
   Introduction and Decaf448 definition reviewed December 14.
 - [SHRINCS specification](https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md) —
