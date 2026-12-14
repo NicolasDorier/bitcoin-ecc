@@ -5,8 +5,7 @@
   [gmaxwell's reply][maxwell], December 12, 2026 UTC;
   [Tim Ruffing's clarification][ruffing] and [GrapheneOS's reply][grapheneos] on X;
   [reardencode's three-tier proposal][three-tier] and [reply][sequencing], December 11–12.
-- **Reviewed:** 2026-12-14; selected arguments, including both posts in the
-  three-tier thread, not a cryptographic or implementation audit.
+- **Reviewed:** 2026-12-14; selected arguments, not an implementation audit.
 - **Status:** Discussion of proposed choices, not an agreed replacement for
   Bitcoin's deployed secp256k1.
 
@@ -29,66 +28,42 @@ scheme, wallet derivation rules, or hardware support for those exact operations.
 | P-521 | The [upgrade authors][design] favor the largest standardized prime-field curve to ease adoption and increase the classical security margin. [roasbeef][hardware] emphasizes existing HSM support. | Participants question NIST provenance and the integration cost. Existing curve support does not establish support for the proposed Bitcoin signing scheme. |
 | P-384 | The [upgrade rationale][design] considers it as a smaller alternative. | The authors prefer P-521's extra margin to reduce the chance of another near-term migration; they also reject adding P-384 alongside it as unnecessary complexity. |
 | A larger k1-style curve | [benthecarman][largerk1] suggests something like “secp512k1” to avoid a NIST curve and stay closer to Bitcoin's current design. | [gmaxwell][maxwell] strongly opposes designing a new curve, citing algebraic structure, review, implementation, and patent risks. The name in the discussion is not an established Bitcoin standard. |
-| bk383 and bk511 | [reardencode][three-tier] proposes concrete 383- and 511-bit k1-style curves as a separate, optional soft fork, with compact signatures and a larger ECDLP security margin. | These are draft custom curves, not post-quantum schemes. Parameter selection, implementation cost, and integration need review; the post reports a worst-case validation slowdown for portable bk511 builds. |
+| bk383 and bk511 | [reardencode][three-tier] proposes two larger k1-style curves to keep signatures small if secp256k1 weakens. | Both take longer to verify, especially bk511 on machines without optimized assembly. |
 | Decaf448 | [Orlovsky][decaf-choice] favors an existing non-NIST construction supporting Schnorr-style protocols, including MuSig, FROST, and PTLCs. | It would still need Bitcoin-specific signing and wallet integration. Its inclusion is an alternative proposal, not a settled choice. |
 
 Decaf448 is more precisely a prime-order group abstraction, implementable using
 edwards448, rather than simply a curve name. [RFC 9496][decaf-rfc] specifies the
 group; it does not specify a Bitcoin signature scheme.
 
-## bk383 and bk511: a concrete larger-curve proposal
+## bk383 and bk511
 
-[reardencode's proposal][three-tier] separates Hashcover (P2MR and SHRINCS),
-larger curves, and opt-in per-key tripwires into three independently adoptable
-soft forks. The curve tier does not require Hashcover: its keys could work in
-existing P2TR script paths, or in P2MR if activated. Unlike the original
-cryptography-upgrade design, it does not make disabling the new curves mandatory.
+If an attack makes secp256k1 practical to break but larger curves remain
+secure, Bitcoin could still use compact Schnorr signatures. [reardencode][three-tier]
+proposes bk383 and bk511 for that scenario. Both retain secp256k1's algebraic
+structure while using larger fields. Their signatures are much smaller than
+[SHRINCS](shrincs.md) signatures, but neither curve is post-quantum secure.
 
-The author describes both curves as short Weierstrass curves with `a = 0`,
-prime order, cofactor 1, and a GLV endomorphism, matching secp256k1's structure.
-He reports a rigid published parameter-selection rule and ECPP primality
-certificates. Those claims are not independently checked here; primality alone
-would not settle the broader custom-curve security objections above.
+The proposed soft fork would add both curves to Taproot scripts independently
+of [Hashcover](hashcover.md) and opt-in [Tripwire](tripwire.md).
 
-The proposed Schnorr scheme follows BIP340 with parity-carrying public keys and
-full-width hashing to scalars:
+bk511 offers a larger classical security margin than bk383 at the cost of
+larger signatures and slower verification. In reardencode's benchmarks:
 
-| Curve | Public key (raw bytes) | Signature (raw bytes) |
-| --- | --- | --- |
-| bk383 | 48 | 96 |
-| bk511 | 64 | 128 |
+| Curve | Public key (raw bytes) | Schnorr signature (raw bytes) | Verification cost vs. BIP340 |
+| --- | --- | --- | --- |
+| bk383 | 48 | 96 | 2.2–2.8× |
+| bk511 | 64 | 128 | 3.2–3.9× |
 
-Signature sizes exclude an optional sighash byte and script or transaction
-overhead. The spare top bit of each public-key encoding carries the point's
-`y` parity. Tapscript's unknown-public-key-length hook would assign these
-lengths to `OP_CHECKSIG*`, without new opcodes, leaf versions, or output types.
+Signatures exclude the optional sighash byte. Without optimized assembly,
+reardencode estimates that a worst-case block of bk511 checks could take
+up to 30% longer to validate than today's worst case.
 
-The author's case is a compact hedge against classical ECDLP progress,
-special-purpose hardware, and a quantum attacker able to break secp256k1 but
-not yet the larger curves. This is a relative security-margin argument, not
-post-quantum protection. Scripts could require these signatures together with
-SHRINCS rather than treating either scheme as sufficient alone.
+Wallets would need to distinguish two 48-byte keys: `OP_CHECKSIG` would
+treat a SHRINCS key as a bk383 key, leaving the owner unable to sign.
+SHRINCS keys belong with `OP_CHECKSHRINCS`.
 
-Two integration issues stand out:
-
-- **Verification cost:** The post reports libbkcurves verification at
-  2.2–2.8 times BIP340's cost for bk383 and 3.2–3.9 times for bk511.
-  Proposed validation-budget charges are 147 and 195 respectively. Without
-  the library's assembly, the reported bk511 cost rises to 4.4–5.1 times,
-  making a worst-case block take up to about 30% longer to validate than
-  today's worst case. These are the author's benchmark claims, not reproduced here.
-- **48-byte key overlap:** SHRINCS also uses 48-byte public keys. Wallets must
-  keep them with `OP_CHECKSHRINCS*`: under today's `OP_CHECKSIG*` rules they
-  are unknown key types accepted with any non-empty signature; under this
-  proposal they would instead be interpreted as bk383 keys, for which the
-  SHRINCS owner has no corresponding signing secret. The draft does not
-  separate the lengths in consensus.
-
-The post reports Core and rbitcoin implementations sharing test vectors; that
-is not an independent security audit. In the [thread's reply][sequencing],
-zipadoodlez calls the later tiers worth drafting but questions sequencing them
-yet, and favors P2MR with SLH-DSA/SPHINCS+ before committing to SHRINCS.
-That is a deployment-priority objection, not a curve-specific cryptanalysis.
+[zipadoodlez][sequencing] supports drafting the curve proposal but questions
+whether to schedule it yet.
 
 ## Integration and migration trade-offs
 
