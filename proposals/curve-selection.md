@@ -23,7 +23,7 @@ migration transactions. He opposes mandatory [Tripwire](tripwire.md).
 | P-384 | Smaller than P-521. | The [authors][design] prefer P-521 to reduce the risk of another migration soon. Supporting both adds complexity. |
 | Larger k1-style curves | [benthecarman][largerk1] suggests a “secp512k1” to stay close to Bitcoin's design and avoid NIST curves. | [gmaxwell][maxwell] sees security, review, implementation, and patent risks in designing a new curve. |
 | [bk383 and bk511](#bk383-and-bk511) | [reardencode][three-tier] proposes two concrete k1-style designs with compact Schnorr signatures. | Verification is slower than BIP340, especially for bk511. |
-| Decaf448 | [Orlovsky][decaf-choice] favors an existing non-NIST group that supports MuSig, FROST, and PTLCs. | [RFC 9496][decaf-rfc] defines the group, but Bitcoin would still need signing and wallet standards. |
+| Decaf448 | [Orlovsky][decaf-choice] favors an existing non-NIST group that supports MuSig, FROST, and PTLCs. | [RFC 9496][decaf-rfc] defines the group. [Golditree](golditree.md) proposes Bitcoin-specific signing and wallet rules, still in draft. |
 
 ## Why P-521 rather than a custom curve?
 

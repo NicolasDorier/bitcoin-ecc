@@ -26,6 +26,8 @@ Dates are UTC, 2026 unless noted. See the linked notes for review dates and scop
   December 12. [P-521, blockspace, and user choice](notes/gmaxwell-p521-migration.md).
 - [Why Bitcoin needs to move off secp256k1 quickly](https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/1) —
   real-or-random, December 12. [Migration under uncertainty](notes/secp256k1-migration-urgency.md).
+- [Golditree](https://golditree.org/) — Maxim Orlovsky and LNP/BP Labs.
+  [Decaf448 and the Hashgrind roadmap](proposals/golditree.md).
 
 ### Curve selection
 

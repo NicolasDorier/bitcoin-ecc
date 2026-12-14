@@ -4,6 +4,9 @@ How could Bitcoin keep signatures small today and protect funds if elliptic-curv
 cryptography breaks? These notes compare proposed upgrades and the arguments
 behind them. Claims of a classical breakthrough remain unverified.
 
+We recommend exploring this repository with an AI agent. For example, ask:
+“Where do sipa and gmaxwell disagree about Tripwire? Cite their original posts.”
+
 [Glossary](GLOSSARY.md) · [Sources](sources.md)
 
 ## Proposals
@@ -12,6 +15,8 @@ behind them. Claims of a classical breakthrough remain unverified.
   spending, SHRINCS for backup, and mandatory Tripwire.
 - [Hashcover](proposals/hashcover.md) — Keep secp256k1 and let wallets choose
   whether to use SHRINCS.
+- [Golditree](proposals/golditree.md) — Add Decaf448 first and leave hash-based
+  signatures to a later soft fork.
 - [Practical Quantum Safe Bitcoin (PQSB)](proposals/pqsb.md) — Experimental
   one-time locks under existing Bitcoin rules.
 - [STARK aggregation](proposals/stark-aggregation.md) — Replace many post-quantum

@@ -28,8 +28,8 @@ security margin than secp256k1.
 A standardized curve (`secp384r1`) considered as a smaller alternative to P-521.
 
 **[Decaf448](proposals/curve-selection.md#candidates-and-positions)**:
-A prime-order group defined in RFC 9496, implementable using edwards448 and
-proposed for Schnorr-style Bitcoin signatures.
+A prime-order group defined in RFC 9496, implementable using edwards448.
+[Golditree](proposals/golditree.md) proposes using it for Schnorr signatures.
 
 **[bk383 and bk511](proposals/curve-selection.md#bk383-and-bk511)**:
 Proposed k1-style curves over 383- and 511-bit prime fields, respectively.
@@ -65,12 +65,20 @@ together without asking users to sign again.
 A proposed upgrade that adds P2MR and optional SHRINCS signatures while
 retaining secp256k1.
 
+**[Golditree](proposals/golditree.md)**:
+A proposed upgrade combining P2ST outputs, Decaf448 Schnorr signatures
+and BIP54 consensus cleanup.
+
 **[Practical Quantum Safe Bitcoin (PQSB)](proposals/pqsb.md)**:
 Experimental hash-based one-time locks that use existing Bitcoin rules.
 
 **[Pay-to-Merkle-root (P2MR)](proposals/cryptography-upgrade.md#proposed-construction)**:
 An output construction committing directly to a Merkle root of scripts, without
 Taproot's exposed elliptic-curve output key and key-spending path.
+
+**[Pay-to-script-tree (P2ST)](proposals/golditree.md#what-would-golditree-change)**:
+Golditree's proposed SegWit v2 output that commits to a Merkle tree of
+scripts evaluated under LeafScript rules.
 
 **Hidden branch**:
 A spending alternative committed to in a script tree but not yet revealed;
