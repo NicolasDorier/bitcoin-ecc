@@ -41,6 +41,9 @@ Review dates are recorded in the linked notes. Dates are UTC.
 - [gmaxwell's Hashcover reply](https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12) —
   December 12. [Notes](notes/gmaxwell-p521-migration.md) on P-521, blockspace,
   and user choice.
+- [Wasabi wallet migration discussion](https://github.com/orgs/WalletWasabi/discussions/15370) —
+  Lucas Ontivero (lontivero), December 11. [CoinJoin migration notes](notes/coinjoin-migration.md)
+  on WabiSabi's use of secp256k1 and the effect of larger signatures.
 - [Why Bitcoin needs to move off secp256k1 quickly](https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/1) —
   real-or-random, December 12. [Notes](notes/secp256k1-migration-urgency.md) on
   migration under uncertainty and selected responses.

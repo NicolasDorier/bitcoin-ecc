@@ -24,6 +24,8 @@ cryptographic breaks. These notes summarize discussions, not endorse proposals.
   System-wide risk, wallet incentives, and the opt-in debate.
 - [Why move off secp256k1 quickly?](notes/secp256k1-migration-urgency.md) —
   Classical attack uncertainty, shared attack costs, and migration urgency.
+- [CoinJoin migration in Wasabi](notes/coinjoin-migration.md) — WabiSabi
+  credentials, input registration, and relay limits for large rounds.
 
 ## Reading these notes
 
