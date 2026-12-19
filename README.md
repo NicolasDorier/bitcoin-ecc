@@ -26,7 +26,7 @@ We recommend exploring this repository with an AI agent. For example, ask:
 
 - [Curve selection](proposals/curve-selection.md) — P-521, P-384, Decaf448,
   bk383, bk511, or deferring a replacement.
-- [SHRINCS](proposals/shrincs.md) — Signature sizes, signing state, and recovery.
+- [SHRINCS (BIP 363)](proposals/shrincs.md) — Signature sizes, signing state, and recovery.
 - [Tripwire](proposals/tripwire.md) — When would Bitcoin disable ECC spending?
 
 ## Migration debate

@@ -51,7 +51,8 @@ The [curve comparison](proposals/curve-selection.md) also draws on:
   remix7531, April. [Proving and verification times](proposals/stark-aggregation.md#what-does-proving-cost).
 - [RFC 9496: The ristretto255 and decaf448 Groups](https://www.rfc-editor.org/rfc/rfc9496.html) —
   Introduction and Decaf448 definition reviewed December 14.
-- [SHRINCS specification](https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md) —
+- [BIP 363: SHRINCS](https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md)
+  ([bitcoin/bips PR #2407](https://github.com/bitcoin/bips/pull/2407)) —
   [Signature sizes and state management](proposals/shrincs.md).
 
 ## Follow-up references
