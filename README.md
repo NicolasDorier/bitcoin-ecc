@@ -32,5 +32,6 @@ We recommend exploring this repository with an AI agent. For example, ask:
 ## Migration debate
 
 - [Why move off secp256k1 quickly?](notes/secp256k1-migration-urgency.md)
+- [Should P2MR allow standalone secp256k1?](notes/standalone-secp256k1.md)
 - [sipa: why wallets should prepare backups now](notes/ecc-disabling-expectation.md)
 - [gmaxwell: blockspace, fees, and user choice](notes/gmaxwell-p521-migration.md)

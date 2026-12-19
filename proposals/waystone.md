@@ -46,6 +46,9 @@ Bitcoin dependent on it even after migration, especially with address reuse.
 [darioAnongba counters][choice] that allowing it would help wallets move off
 Taproot sooner, hide public keys and add a SHRINCS backup before adopting P-521.
 
+See [Should P2MR allow standalone secp256k1?](../notes/standalone-secp256k1.md)
+for the debate over public-key exposure and why Waystone treats P-521 differently.
+
 [post]: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
 [p2mr]: https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki
 [risk]: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/66

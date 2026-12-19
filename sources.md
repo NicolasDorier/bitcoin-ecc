@@ -30,6 +30,10 @@ Dates are UTC, 2026 unless noted. See the linked notes for review dates and scop
   [Decaf448 and the Hashgrind roadmap](proposals/golditree.md).
 - [Waystone](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1) —
   sipa, December 17. [Revised design and debate over standalone secp256k1](proposals/waystone.md).
+- [Rob Hamilton and Matt Corallo on public-key secrecy](https://x.com/Rob1Ham/status/2133968784478159115),
+  December 18. See also [gmaxwell on spend-time choice](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/67)
+  and [sipa on systemic risk](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/66).
+  [Should P2MR allow standalone secp256k1?](notes/standalone-secp256k1.md)
 
 ### Curve selection
 

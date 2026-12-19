@@ -22,7 +22,8 @@ could still use that branch once the script and key are known.
 ## Authors' rationale
 
 - **Keep secp256k1 available.** Depending on attack costs, it might remain
-  useful for small payments, MuSig2, and layer-two protocols.
+  useful for small payments, MuSig2, and layer-two protocols. See the
+  [debate over keeping that branch hidden](../notes/standalone-secp256k1.md).
 - **Leave disabling to a separate decision.** The authors argue that Tripwire
   adds complexity and could force users to pay for large SHRINCS signatures.
 - **Defer [curve selection](curve-selection.md).** They suggest studying
