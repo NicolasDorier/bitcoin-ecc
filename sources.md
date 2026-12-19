@@ -34,6 +34,10 @@ Dates are UTC, 2026 unless noted. See the linked notes for review dates and scop
   December 18. See also [gmaxwell on spend-time choice](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/67)
   and [sipa on systemic risk](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/66).
   [Should P2MR allow standalone secp256k1?](notes/standalone-secp256k1.md)
+- [Mr.Hodl and Matt Corallo on X](https://x.com/MrHodl/status/2134271759926898936), December 19 —
+  [One-block reorgs, hybrid requirements and migration incentives](notes/standalone-secp256k1.md#what-about-mempool-theft-and-one-block-reorgs).
+  See also [neha on hybrid fees](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/76)
+  and [ckuemmerle on adoption](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/83).
 
 ### Curve selection
 
