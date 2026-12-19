@@ -3,6 +3,8 @@
 - **Source:** [The need for an expectation of ECC disabling in new output types](https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/1),
   sipa (Pieter Wuille), 2026-12-10 UTC.
 - **Reviewed:** 2026-12-13; opening post and selected replies from pages 1–2.
+- **Update:** On December 17, sipa presented [Waystone](../proposals/waystone.md),
+  dropping both Tripwire and the expectation of ECC disabling from the proposal.
 
 ## Why plan for disabling now?
 

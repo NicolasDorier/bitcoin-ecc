@@ -3,7 +3,8 @@
 - **Source:** [AntoineP's opening post](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1),
   2026-12-07 UTC.
 - **Reviewed:** 2026-12-13, including the December 8 secp256k1 hybrid edit.
-- **Status:** High-level proposal, not a deployed change.
+- **Status:** Superseded by [Waystone](waystone.md) on December 17. The revision
+  drops Tripwire and makes SHRINCS backups optional.
 
 ## Motivation
 

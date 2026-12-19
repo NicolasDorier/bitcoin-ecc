@@ -11,9 +11,9 @@ Hashcover would add [P2MR](../GLOSSARY.md#output-constructions-and-mechanisms)
 outputs and [SHRINCS](shrincs.md) signature verification. Wallets could use
 secp256k1, SHRINCS, or both.
 
-Unlike the [cryptography-upgrade design](cryptography-upgrade.md), Hashcover
-leaves out P-521 and mandatory [Tripwire](tripwire.md). Wallets need not
-include a SHRINCS backup.
+Like [Waystone](waystone.md), Hashcover leaves out [Tripwire](tripwire.md)
+and makes SHRINCS backups optional. Unlike Waystone, it defers P-521 and
+allows standalone secp256k1.
 
 P2MR removes Taproot's exposed output key and key-spending path. But if any
 branch allows spending with secp256k1 alone, an attacker who breaks secp256k1

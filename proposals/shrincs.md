@@ -52,9 +52,9 @@ a separate consensus change to verify SHRINCS signatures. Even the smallest
 signature exceeds [BIP 342's limit][tapscript] of 520 raw bytes per Tapscript
 stack element.
 
-The [cryptography-upgrade proposal](cryptography-upgrade.md) would use SHRINCS
-as a backup to P-521 spending. [Hashcover](hashcover.md) would let wallets
-choose whether to use SHRINCS, without mandatory [Tripwire](tripwire.md).
+[Waystone](waystone.md) would let wallets use SHRINCS as a separate backup
+to P-521 or require both signatures together. Like [Hashcover](hashcover.md),
+it makes SHRINCS optional and omits [Tripwire](tripwire.md).
 
 [gmaxwell expects](../notes/gmaxwell-p521-migration.md) early use to be mostly
 stateless until suitable HSM or hardware-wallet support exists, increasing

@@ -28,6 +28,8 @@ Dates are UTC, 2026 unless noted. See the linked notes for review dates and scop
   real-or-random, December 12. [Migration under uncertainty](notes/secp256k1-migration-urgency.md).
 - [Golditree](https://golditree.org/) — Maxim Orlovsky and LNP/BP Labs.
   [Decaf448 and the Hashgrind roadmap](proposals/golditree.md).
+- [Waystone](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1) —
+  sipa, December 17. [Revised design and debate over standalone secp256k1](proposals/waystone.md).
 
 ### Curve selection
 

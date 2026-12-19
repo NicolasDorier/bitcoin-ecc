@@ -9,9 +9,10 @@ Tripwire uses a public key whose private key nobody is expected to know
 (a NUMS point). Proving recovery of that private key on-chain would disable
 specified ECC spending paths.
 
-In the [cryptography-upgrade proposal](cryptography-upgrade.md), a P-521
+In the [original upgrade proposal](cryptography-upgrade.md), a P-521
 proof would disable ECC leaves in the new output type. SHRINCS-based leaves
-and existing output types would remain usable.
+and existing output types would remain usable. The [Waystone revision](waystone.md)
+drops Tripwire entirely and leaves opt-in disabling for separate discussion.
 
 Tripwire **is not an early-warning system**: an attacker can keep a break
 secret. A separate soft fork could disable ECC paths before Tripwire triggers.

@@ -61,6 +61,10 @@ A device that protects cryptographic keys and performs operations with them.
 A proposal to compress independently signed payments and prove their validity
 together without asking users to sign again.
 
+**[Waystone](proposals/waystone.md)**:
+A proposed P2MR upgrade supporting P-521 and SHRINCS, with secp256k1
+available only in hybrids.
+
 **[Hashcover](proposals/hashcover.md)**:
 A proposed upgrade that adds P2MR and optional SHRINCS signatures while
 retaining secp256k1.

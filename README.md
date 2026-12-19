@@ -11,8 +11,8 @@ We recommend exploring this repository with an AI agent. For example, ask:
 
 ## Proposals
 
-- [Cryptography upgrade](proposals/cryptography-upgrade.md) — P-521 for everyday
-  spending, SHRINCS for backup, and mandatory Tripwire.
+- [Waystone](proposals/waystone.md) — P-521 and optional SHRINCS. Drops mandatory
+  Tripwire from the [original design](proposals/cryptography-upgrade.md).
 - [Hashcover](proposals/hashcover.md) — Keep secp256k1 and let wallets choose
   whether to use SHRINCS.
 - [Golditree](proposals/golditree.md) — Add Decaf448 first and leave hash-based
